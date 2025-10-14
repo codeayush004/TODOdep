@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>ToDo App</title></head>
+<body>
+  <h1>My ToDo List</h1>
+  <ul id="todos"></ul>
+
+  <script>
+    fetch("http://todo-backend:5000/todos")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("todos").innerHTML =
+          data.map(t => `<li>${t.task}</li>`).join("");
+      });
+  </script>
+</body>
+</html>
